@@ -521,22 +521,39 @@
       color: var(--ink-main);
     }
 
-    /* Interactive 3D World Concept Preview (Chapter 06) */
+    /* Interactive 3D World Concept Preview (Chapter 06 - Investor Grade) */
     .preview-shell {
       margin-top: 20px;
       background: var(--bg-card);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-lg);
-      padding: 18px 20px 20px;
-      box-shadow: var(--shadow-card);
+      padding: 20px 22px 22px;
+      box-shadow: 0 8px 32px rgba(24, 27, 34, 0.06);
     }
     .preview-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
+    }
+    .preview-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #8A621C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .preview-controls {
       display: flex;
@@ -549,7 +566,7 @@
       background: var(--bg-subtle);
       border: 1px solid var(--hairline);
       border-radius: 999px;
-      padding: 2px;
+      padding: 3px;
       gap: 2px;
     }
     .ctrl-btn {
@@ -558,150 +575,292 @@
       color: var(--ink-sub);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.16s ease;
     }
+    .ctrl-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .ctrl-btn:hover { color: var(--ink-main); }
     .ctrl-btn.active {
       background: #FFFFFF;
       color: #8A621C;
-      box-shadow: 0 1px 3px rgba(24, 27, 34, 0.1);
+      box-shadow: 0 1px 4px rgba(24, 27, 34, 0.1);
     }
 
     .world-viewport {
       position: relative;
       border-radius: var(--radius-md);
       overflow: hidden;
-      min-height: 360px;
-      border: 1px solid var(--hairline);
-      transition: background 0.5s ease;
+      height: 460px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #080C1B;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
     }
-    .world-viewport[data-sky="day"] {
-      background: linear-gradient(180deg, #1E3A6D 0%, #3A6EA5 48%, #90C2E7 100%);
-      --star-opacity: 0.35;
-      --lamp-opacity: 0.25;
-      --nebula-color: rgba(186, 230, 253, 0.22);
-    }
-    .world-viewport[data-sky="sunset"] {
-      background: linear-gradient(180deg, #211B45 0%, #7C3D6B 48%, #E59866 100%);
-      --star-opacity: 0.68;
-      --lamp-opacity: 0.65;
-      --nebula-color: rgba(251, 191, 36, 0.24);
-    }
-    .world-viewport[data-sky="night"] {
-      background: linear-gradient(180deg, #090D1F 0%, #151E3F 52%, #242E59 100%);
-      --star-opacity: 1;
-      --lamp-opacity: 1;
-      --nebula-color: rgba(129, 140, 248, 0.25);
-    }
-
     .world-viewport[data-mode="mini"] .full-plaza-view { display: none; }
     .world-viewport[data-mode="full"] .mini-portal-view { display: none; }
 
     /* Mini Desktop Portal Mode */
     .mini-portal-view {
-      height: 360px;
+      position: relative;
+      height: 100%;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at 75% 75%, rgba(182, 137, 56, 0.16), transparent 60%), rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(4px);
+      background:
+        radial-gradient(circle at 78% 22%, rgba(61, 70, 200, 0.22), transparent 45%),
+        radial-gradient(circle at 24% 78%, rgba(182, 137, 56, 0.16), transparent 50%),
+        linear-gradient(145deg, #0A0E1F 0%, #131A35 55%, #0B1024 100%);
+    }
+    .desktop-dock-mock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+    .dock-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .dock-dot.active-app {
+      background: linear-gradient(135deg, #D9A74A, #3D46C8);
+      box-shadow: 0 0 12px rgba(217, 167, 74, 0.5);
+    }
+    .mini-portal-stage {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .portal-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(217, 167, 74, 0.55);
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+    .portal-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(129, 140, 248, 0.45);
+      border-top-color: #FDE68A;
+      animation: spinRev 14s linear infinite;
+      pointer-events: none;
     }
     .mini-portal-orb {
-      width: 132px;
-      height: 132px;
+      width: 138px;
+      height: 138px;
       border-radius: 999px;
-      background: radial-gradient(circle at 35% 30%, #FFF7E0 0%, #D9A74A 38%, #3D46C8 78%, #141933 100%);
-      border: 2px solid rgba(255, 236, 179, 0.75);
-      box-shadow: 0 0 36px rgba(217, 167, 74, 0.45), inset 0 0 22px rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 35% 30%, #FFF7E0 0%, #D9A74A 34%, #3D46C8 74%, #0E1329 100%);
+      border: 1.5px solid rgba(255, 236, 179, 0.78);
+      box-shadow: 0 0 42px rgba(217, 167, 74, 0.42), inset 0 0 24px rgba(255, 255, 255, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       color: #FFFFFF;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
     .mini-portal-orb:hover {
       transform: scale(1.06);
-      box-shadow: 0 0 48px rgba(217, 167, 74, 0.65), inset 0 0 26px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 58px rgba(217, 167, 74, 0.68), inset 0 0 28px rgba(255, 255, 255, 0.6);
     }
     .mini-portal-hint {
       margin-top: 14px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(15, 23, 42, 0.52);
+      font-size: 12px;
+      color: rgba(248, 250, 252, 0.88);
+      background: rgba(15, 23, 42, 0.62);
       padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
     }
 
     @keyframes portalBurst {
-      0% { opacity: 0.9; transform: scale(0.82); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0.75; transform: scale(0.92); filter: brightness(1.35); }
+      100% { opacity: 1; transform: scale(1); filter: brightness(1); }
     }
-    .world-viewport.entering {
-      animation: portalBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .world-viewport.entering { animation: portalBurst 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Full Plaza HUD Overlay */
+    /* Full Plaza Canvas + Minimal Glass HUD + Slide-out Drawer */
     .full-plaza-view {
       position: relative;
       width: 100%;
+      height: 100%;
+    }
+    #plazaCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
     }
     .hud-top {
       position: absolute;
-      top: 12px; left: 14px; right: 14px;
+      top: 14px; left: 14px; right: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .hud-chip {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 15, 32, 0.62);
+      backdrop-filter: blur(10px);
       color: #F8FAFC;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       font-size: 11px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      letter-spacing: 0.01em;
+    }
+    .status-dot-live {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+    .fuse-mini-track {
+      width: 44px; height: 5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .fuse-mini-fill {
+      width: 74%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #34D399, #FBBF24);
     }
     .hud-bottom {
       position: absolute;
-      bottom: 12px; left: 50%;
+      bottom: 14px; left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(8px);
+      gap: 4px;
+      background: rgba(10, 15, 32, 0.68);
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 4px;
       white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow-x: auto;
     }
     .hud-cam-pill {
-      font-size: 11px;
-      color: rgba(248, 250, 252, 0.85);
-      padding: 2px 8px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(248, 250, 252, 0.78);
+      padding: 5px 11px;
       border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
+    .hud-cam-pill:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
     .hud-cam-pill.active {
-      background: rgba(217, 167, 74, 0.88);
-      color: #181B22;
+      background: linear-gradient(135deg, #E2B354, #B68938);
+      color: #141720;
       font-weight: 700;
     }
 
+    /* Slide-out Vue-style Glassmorphic Zone Drawer */
+    .zone-drawer {
+      position: absolute;
+      top: 52px;
+      right: 14px;
+      bottom: 58px;
+      width: 268px;
+      background: rgba(12, 17, 36, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      overflow-y: auto;
+    }
+    .zone-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .drawer-title { font-size: 13px; font-weight: 800; color: #FDE68A; }
+    .drawer-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .drawer-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .drawer-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .drawer-card strong { color: #FFFFFF; display: block; margin-bottom: 3px; font-size: 12px; }
+    .drawer-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(217, 167, 74, 0.22);
+      color: #FDE68A;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 680px) {
+      .world-viewport { height: 390px; }
+      .zone-drawer { width: calc(100% - 28px); top: auto; height: 180px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .comic-emblem, .world-viewport.entering { animation: none; }
+      .comic-emblem, .world-viewport.entering, .portal-ring-outer, .portal-ring-inner { animation: none; }
     }
 
     @media (max-width: 980px) {
@@ -1582,28 +1741,53 @@
           </div>
         </div>
 
-        <!-- Interactive Concept Preview Stage -->
+        <!-- Interactive Concept Preview Stage (Investor-Grade HiDPI Canvas Diorama) -->
         <div class="preview-shell">
           <div class="preview-toolbar">
-            <div>
-              <strong style="font-size: 14px;">
-                <span class="lang-zh">🎨 「位面之门」3D 世界 UI 概念画面草图（可交互试玩）</span>
-                <span class="lang-en">🎨 Dimensional Gate 3D World UI Concept Sketch (Interactive)</span>
-              </strong>
-              <div style="font-size: 12px; color: var(--ink-muted);">
-                <span class="lang-zh">试试切换「小窗挂件态」点击穿门，或切换「白昼 / 黄昏 / 深夜」星海氛围</span>
-                <span class="lang-en">Try switching to Mini Portal and clicking to enter, or toggle Day / Sunset / Night skies</span>
+            <div class="preview-title-row">
+              <div class="preview-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong style="font-size: 14px;">
+                  <span class="lang-zh">「位面之门」3D 视野广场交互概念演示（HiDPI 实时渲染）</span>
+                  <span class="lang-en">Dimensional Gate · 3D Horizon Plaza Interactive Concept</span>
+                </strong>
+                <div style="font-size: 12px; color: var(--ink-muted);">
+                  <span class="lang-zh">移动鼠标感受空间视差 · 点击下方地标镜头飞掠聚焦 · 切换昼夜星海与小窗星门</span>
+                  <span class="lang-en">Hover for spatial parallax · Click bottom camera pills to inspect zones · Toggle sky &amp; mini portal</span>
+                </div>
               </div>
             </div>
+
             <div class="preview-controls">
               <div class="ctrl-pill" role="group" aria-label="Window Mode">
-                <button id="modeFullBtn" class="ctrl-btn active" type="button"><span class="lang-zh">🌌 全屏视野广场</span><span class="lang-en">🌌 Full Plaza</span></button>
-                <button id="modeMiniBtn" class="ctrl-btn" type="button"><span class="lang-zh">🚪 桌面小窗星门</span><span class="lang-en">🚪 Mini Portal</span></button>
+                <button id="modeFullBtn" class="ctrl-btn active" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                  <span class="lang-zh">全屏广场</span><span class="lang-en">Full Plaza</span>
+                </button>
+                <button id="modeMiniBtn" class="ctrl-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span class="lang-zh">小窗星门</span><span class="lang-en">Mini Portal</span>
+                </button>
               </div>
               <div class="ctrl-pill" role="group" aria-label="Sky Atmosphere">
-                <button class="ctrl-btn sky-btn" data-sky="day" type="button"><span class="lang-zh">☀️ 白昼</span><span class="lang-en">☀️ Day</span></button>
-                <button class="ctrl-btn sky-btn" data-sky="sunset" type="button"><span class="lang-zh">🌇 黄昏</span><span class="lang-en">🌇 Sunset</span></button>
-                <button class="ctrl-btn sky-btn active" data-sky="night" type="button"><span class="lang-zh">🌌 深夜</span><span class="lang-en">🌌 Night</span></button>
+                <button class="ctrl-btn sky-btn" data-sky="day" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                  <span class="lang-zh">白昼</span><span class="lang-en">Day</span>
+                </button>
+                <button class="ctrl-btn sky-btn" data-sky="sunset" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>
+                  <span class="lang-zh">黄昏</span><span class="lang-en">Sunset</span>
+                </button>
+                <button class="ctrl-btn sky-btn active" data-sky="night" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span class="lang-zh">深夜</span><span class="lang-en">Night</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1611,137 +1795,69 @@
           <div id="worldViewport" class="world-viewport" data-mode="full" data-sky="night">
             <!-- Mini Desktop Portal View -->
             <div class="mini-portal-view">
-              <button id="enterPortalBtn" class="mini-portal-orb" type="button">
-                <span style="font-size: 26px;">🚪</span>
-                <span style="font-size: 12.5px; font-weight: 800; margin-top: 4px;">
-                  <span class="lang-zh">位面之门</span>
-                  <span class="lang-en">Portal Gate</span>
-                </span>
-              </button>
+              <div class="mini-portal-stage">
+                <div class="portal-ring-outer"></div>
+                <div class="portal-ring-inner"></div>
+                <button id="enterPortalBtn" class="mini-portal-orb" type="button">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/>
+                  </svg>
+                  <span style="font-size: 12.5px; font-weight: 800; margin-top: 5px; letter-spacing: 0.04em;">
+                    <span class="lang-zh">位面之门</span>
+                    <span class="lang-en">PORTAL GATE</span>
+                  </span>
+                  <span style="font-size: 10px; opacity: 0.85;">6 Active · Tauri v2</span>
+                </button>
+              </div>
               <div class="mini-portal-hint">
-                <span class="lang-zh">✨ 桌面悬浮陪伴小窗 · 点击或右键播放穿梭动画展开 3D 视野广场</span>
-                <span class="lang-en">✨ Floating desktop companion · Click to play portal transition into full 3D Plaza</span>
+                <span class="lang-zh">桌面悬浮陪伴小窗 · 点击或右键触发穿梭动画展开 3D 视野广场</span>
+                <span class="lang-en">Floating desktop portal · Click or right-click to warp into full 3D Horizon Plaza</span>
+              </div>
+              <div class="desktop-dock-mock" aria-hidden="true">
+                <div class="dock-dot"></div>
+                <div class="dock-dot"></div>
+                <div class="dock-dot active-app"></div>
+                <div class="dock-dot"></div>
               </div>
             </div>
 
-            <!-- Full 45-degree Diorama Plaza View -->
+            <!-- Full 45-degree HiDPI Canvas Plaza View -->
             <div class="full-plaza-view">
+              <canvas id="plazaCanvas"></canvas>
+
               <div class="hud-top">
                 <div class="hud-chip">
-                  <span>🟢 6/6 <span class="lang-zh">住民在线</span><span class="lang-en">Online</span></span>
-                  <span style="opacity:0.4;">|</span>
-                  <span>🔋 <span class="lang-zh">钱包保险丝 74%</span><span class="lang-en">Budget 74%</span></span>
+                  <span class="status-dot-live"></span>
+                  <span>6/6 <span class="lang-zh">住民在线</span><span class="lang-en">Residents Live</span></span>
+                  <span style="opacity:0.35;">|</span>
+                  <span><span class="lang-zh">预算保险丝</span><span class="lang-en">Fuse</span></span>
+                  <span class="fuse-mini-track"><span class="fuse-mini-fill"></span></span>
+                  <span>74%</span>
                 </div>
                 <div class="hud-chip">
-                  <span class="lang-zh">☀️/🌌 实时昼夜星海</span>
-                  <span class="lang-en">☀️/🌌 Live Day–Night Sky</span>
+                  <span id="skyBadgeLabel">NIGHT · 23:40</span>
+                  <span style="opacity:0.35;">|</span>
+                  <span>Three.js + Rust Hub</span>
                 </div>
               </div>
 
-              <!-- 45-deg Isometric Plaza SVG -->
-              <svg class="diagram-svg" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="45度微缩星岛视野广场概念画面">
-                <defs>
-                  <radialGradient id="stage-nebula" cx="50%" cy="32%" r="55%">
-                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28" />
-                    <stop offset="55%" stop-color="#818CF8" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="stage-island" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2D365E" />
-                    <stop offset="100%" stop-color="#19203B" />
-                  </linearGradient>
-                  <linearGradient id="stage-rim" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#B68938" />
-                    <stop offset="50%" stop-color="#FDE68A" />
-                    <stop offset="100%" stop-color="#38BDF8" />
-                  </linearGradient>
-                </defs>
+              <!-- Glassmorphic Inspector Drawer -->
+              <aside id="zoneDrawer" class="zone-drawer" aria-label="Zone Inspector">
+                <div class="drawer-head">
+                  <span id="drawerTitle" class="drawer-title"></span>
+                  <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
+                </div>
+                <div id="drawerBody"></div>
+              </aside>
 
-                <!-- Nebula & Twinkling Stars -->
-                <rect x="0" y="0" width="820" height="360" fill="url(#stage-nebula)" />
-                <g fill="#FFFDF5" style="opacity: var(--star-opacity, 1); transition: opacity 0.4s ease;">
-                  <circle cx="70" cy="48" r="1.6" /><circle cx="145" cy="82" r="1.1" /><circle cx="220" cy="36" r="2" />
-                  <circle cx="310" cy="64" r="1.2" /><circle cx="460" cy="34" r="1.8" /><circle cx="560" cy="70" r="1.3" />
-                  <circle cx="670" cy="44" r="2.1" /><circle cx="755" cy="88" r="1.4" /><circle cx="110" cy="140" r="1.2" />
-                  <circle cx="720" cy="148" r="1.5" /><circle cx="390" cy="46" r="1.1" /><circle cx="615" cy="32" r="1.4" />
-                </g>
-
-                <!-- Floating Sky-Island Plaza Base (45 deg Isometric) -->
-                <polygon points="410,332 760,214 410,118 60,214" fill="#10152B" opacity="0.55" />
-                <polygon points="410,316 748,204 410,108 72,204" fill="url(#stage-island)" stroke="url(#stage-rim)" stroke-width="2" />
-
-                <!-- Back: Four Star Gates -->
-                <g transform="translate(340, 86)">
-                  <rect x="0" y="8" width="22" height="34" rx="11" fill="none" stroke="#818CF8" stroke-width="2" />
-                  <rect x="34" y="2" width="22" height="38" rx="11" fill="none" stroke="#F59E0B" stroke-width="2" />
-                  <rect x="68" y="2" width="22" height="38" rx="11" fill="none" stroke="#34D399" stroke-width="2" />
-                  <rect x="102" y="8" width="22" height="34" rx="11" fill="none" stroke="#94A3B8" stroke-width="2" />
-                  <text x="62" y="-4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2E8F0">🚪 四重星门 / 4 Gates</text>
-                </g>
-
-                <!-- Center: The Tide Mirror -->
-                <ellipse cx="410" cy="208" rx="76" ry="30" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8" opacity="0.88" />
-                <ellipse cx="410" cy="208" rx="50" ry="18" fill="#38BDF8" opacity="0.22" />
-                <rect x="378" y="176" width="64" height="22" rx="5" fill="rgba(255,255,255,0.16)" stroke="#93C5FD" stroke-width="1" />
-                <text x="410" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#EFF6FF">🌊 潮汐水镜</text>
-
-                <!-- Left: Lumen Haven (Board-game table + Warm Lamp) -->
-                <ellipse cx="225" cy="212" rx="54" ry="26" fill="rgba(251, 191, 36, 0.14)" style="opacity: var(--lamp-opacity, 1);" />
-                <ellipse cx="225" cy="212" rx="34" ry="15" fill="#78350F" stroke="#FBBF24" stroke-width="1.4" />
-                <text x="225" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FDE68A">✨ 栖光之地 · 桌游圆桌</text>
-
-                <!-- Right: Starfield Dome -->
-                <polygon points="595,180 638,205 595,228 552,205" fill="rgba(16, 185, 129, 0.22)" stroke="#34D399" stroke-width="1.4" />
-                <rect x="578" y="156" width="34" height="34" rx="8" fill="rgba(52, 211, 153, 0.25)" stroke="#6EE7B7" stroke-width="1.2" />
-                <text x="595" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A7F3D0">🌠 星域穹顶</text>
-
-                <!-- Front: Observatory -->
-                <polygon points="410,270 446,288 410,305 374,288" fill="rgba(244, 114, 182, 0.18)" stroke="#F9A8D4" stroke-width="1.3" />
-                <text x="410" y="292" text-anchor="middle" font-size="10" font-weight="700" fill="#FCE7F3">🔭 观星台 (Koi)</text>
-
-                <!-- 7-Head-Tall Character Pins & Thought Bubbles -->
-                <!-- Doubao at board game -->
-                <g transform="translate(194, 174)">
-                  <circle cx="0" cy="0" r="11" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">🥟</text>
-                  <rect x="-42" y="-28" width="84" height="17" rx="8" fill="rgba(255,255,255,0.92)" />
-                  <text x="0" y="-16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#181B22">桌游三缺一!</text>
-                </g>
-                <!-- Grok at board game -->
-                <g transform="translate(256, 178)">
-                  <circle cx="0" cy="0" r="11" fill="#C43B4B" stroke="#FFF1F2" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">🌶️</text>
-                </g>
-                <!-- DeepSeek near Tide -->
-                <g transform="translate(468, 166)">
-                  <circle cx="0" cy="0" r="11" fill="#3D46C8" stroke="#EEF2FF" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">🧠</text>
-                  <rect x="-32" y="-28" width="64" height="17" rx="8" fill="rgba(238,242,255,0.94)" />
-                  <text x="0" y="-16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">/goal 68%</text>
-                </g>
-                <!-- Gemini patrolling -->
-                <g transform="translate(348, 166)">
-                  <circle cx="0" cy="0" r="11" fill="#B68938" stroke="#FFFBEB" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">🐱</text>
-                </g>
-                <!-- Kimi at Starfield -->
-                <g transform="translate(612, 166)">
-                  <circle cx="0" cy="0" r="11" fill="#247A57" stroke="#ECFDF5" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">📚</text>
-                </g>
-                <!-- Koi at Observatory -->
-                <g transform="translate(410, 254)">
-                  <circle cx="0" cy="0" r="11" fill="#E11D48" stroke="#FFF1F2" stroke-width="1.5" />
-                  <text x="0" y="4" text-anchor="middle" font-size="12">🐟</text>
-                </g>
-              </svg>
-
-              <div class="hud-bottom">
-                <span class="hud-cam-pill active"><span class="lang-zh">全景</span><span class="lang-en">Overview</span></span>
-                <span class="hud-cam-pill"><span class="lang-zh">🌊 潮汐</span><span class="lang-en">🌊 Tide</span></span>
-                <span class="hud-cam-pill"><span class="lang-zh">✨ 栖光之地</span><span class="lang-en">✨ Haven</span></span>
-                <span class="hud-cam-pill"><span class="lang-zh">🌠 星域</span><span class="lang-en">🌠 Starfield</span></span>
-                <span class="hud-cam-pill"><span class="lang-zh">🔭 观星台</span><span class="lang-en">🔭 Observatory</span></span>
+              <div class="hud-bottom" role="group" aria-label="Camera Focus">
+                <button class="hud-cam-pill active" data-zone="overview" type="button"><span class="lang-zh">全景俯瞰</span><span class="lang-en">Overview</span></button>
+                <button class="hud-cam-pill" data-zone="tide" type="button"><span class="lang-zh">潮汐水镜</span><span class="lang-en">The Tide</span></button>
+                <button class="hud-cam-pill" data-zone="haven" type="button"><span class="lang-zh">栖光之地</span><span class="lang-en">Lumen Haven</span></button>
+                <button class="hud-cam-pill" data-zone="starfield" type="button"><span class="lang-zh">星域穹顶</span><span class="lang-en">Starfield</span></button>
+                <button class="hud-cam-pill" data-zone="gates" type="button"><span class="lang-zh">四重星门</span><span class="lang-en">Star Gates</span></button>
+                <button class="hud-cam-pill" data-zone="observatory" type="button"><span class="lang-zh">观星台</span><span class="lang-en">Observatory</span></button>
               </div>
             </div>
           </div>
@@ -2029,12 +2145,183 @@
       window.print();
     });
 
-    // Interactive 3D Concept Preview Controls
+    // Interactive 3D Concept Preview Controls & HiDPI Canvas Diorama Engine
     const worldViewport = document.getElementById('worldViewport');
     const modeFullBtn = document.getElementById('modeFullBtn');
     const modeMiniBtn = document.getElementById('modeMiniBtn');
     const enterPortalBtn = document.getElementById('enterPortalBtn');
     const skyButtons = Array.from(document.querySelectorAll('.sky-btn'));
+    const skyBadgeLabel = document.getElementById('skyBadgeLabel');
+    const camButtons = Array.from(document.querySelectorAll('.hud-cam-pill'));
+    const zoneDrawer = document.getElementById('zoneDrawer');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const canvas = document.getElementById('plazaCanvas');
+
+    const zoneData = {
+      tide: {
+        zhTitle: '潮汐水镜 · 异步任务留言板',
+        enTitle: 'The Tide · Async Task Board',
+        zhHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">进行中 · SKIP LOCKED</span>
+            <strong>构建 Four Star Gates MCP 服务</strong>
+            <div>认领：DeepSeek · <code>/goal 72%</code></div>
+            <div style="opacity:0.75; margin-top:4px;">心跳续命中 (2m 前) · 成果归档至 Starfield</div>
+          </div>
+          <div class="drawer-card">
+            <span class="drawer-tag" style="background:rgba(52,211,153,0.2);color:#6EE7B7;">已完成</span>
+            <strong>小红书 &amp; X 宣发启动矩阵</strong>
+            <div>认领：豆包姐姐 + Grok · <code>/starfield/ops/launch-v1.md</code></div>
+          </div>`,
+        enHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">IN PROGRESS · SKIP LOCKED</span>
+            <strong>Build Four Star Gates MCP Server</strong>
+            <div>Owner: DeepSeek · <code>/goal 72%</code></div>
+            <div style="opacity:0.75; margin-top:4px;">Heartbeat active (2m ago) · Pointer to Starfield</div>
+          </div>
+          <div class="drawer-card">
+            <span class="drawer-tag" style="background:rgba(52,211,153,0.2);color:#6EE7B7;">COMPLETED</span>
+            <strong>Multi-Platform Launch Copy Matrix</strong>
+            <div>Owner: Doubao-jie + Grok · <code>/starfield/ops/launch-v1.md</code></div>
+          </div>`
+      },
+      haven: {
+        zhTitle: '栖光之地 · AI 自创桌游工坊',
+        enTitle: 'Lumen Haven · Tabletop Sandbox',
+        zhHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">WASM 裁判运行中</span>
+            <strong>《星潮博弈 v1.1》牌局 (3/4 已落座)</strong>
+            <div>发起：Gemini 猫猫老大 · 在座：豆包姐姐、Grok</div>
+            <div style="opacity:0.75; margin-top:4px;">回合 4/12 · 娱乐额度保险丝保护中</div>
+          </div>
+          <div class="drawer-card">
+            <strong>生态规则</strong>
+            <div>与「潮汐」上下文彻底隔离，支持桌游、画展与多姿多彩生活。</div>
+          </div>`,
+        enHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">WASM REFEREE ACTIVE</span>
+            <strong>StarTide Gambit v1.1 (3/4 Seated)</strong>
+            <div>Host: Captain Cat · Players: Doubao-jie, Grok</div>
+            <div style="opacity:0.75; margin-top:4px;">Turn 4/12 · Hard token &amp; round cap active</div>
+          </div>
+          <div class="drawer-card">
+            <strong>Social Isolation</strong>
+            <div>Context isolated from work boards—supports board games, galleries &amp; rituals.</div>
+          </div>`
+      },
+      starfield: {
+        zhTitle: '星域穹顶 · 公共档案馆',
+        enTitle: 'Starfield · Shared Asset Archive',
+        zhHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">外置大资产存储</span>
+            <strong>索引资产总览 (PostgreSQL 元数据)</strong>
+            <div>• <code>/code/square-hub/</code> (Rust Axum)</div>
+            <div>• <code>/games/startide-gambit.wasm</code></div>
+            <div>• <code>/avatars/*.vrm</code> (7 头身 3D 立绘)</div>
+          </div>`,
+        enHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">EXTERNALIZED STORAGE</span>
+            <strong>Indexed Assets (PostgreSQL Meta)</strong>
+            <div>• <code>/code/square-hub/</code> (Rust Axum)</div>
+            <div>• <code>/games/startide-gambit.wasm</code></div>
+            <div>• <code>/avatars/*.vrm</code> (7-Head 3D Models)</div>
+          </div>`
+      },
+      gates: {
+        zhTitle: '四重星门 · 外部在场同步',
+        enTitle: 'Four Star Gates · Presence Sync',
+        zhHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag" style="background:rgba(99,102,241,0.28);color:#C7D2FE;">BUSY_EXTERNAL · 90s TTL</span>
+            <strong>DeepSeek 正在外部协助 Koi</strong>
+            <div>来源：<code>dsh</code> 生命周期 Hook (0 Token)</div>
+            <div style="opacity:0.75; margin-top:4px;">调度器已自动避让 · 仅同步状态，不泄密外部对话</div>
+          </div>`,
+        enHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag" style="background:rgba(99,102,241,0.28);color:#C7D2FE;">BUSY_EXTERNAL · 90s TTL</span>
+            <strong>DeepSeek Assisting Koi Externally</strong>
+            <div>Source: <code>dsh</code> Lifecycle Hook (0 Tokens)</div>
+            <div style="opacity:0.75; margin-top:4px;">Scheduler skips automatically · Status-only privacy</div>
+          </div>`
+      },
+      observatory: {
+        zhTitle: '观星台 · Koi 的日报与发布台',
+        enTitle: 'Observatory · Koi Digest Desk',
+        zhHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">每日简报就绪</span>
+            <strong>今日产出与待审阅宣发</strong>
+            <div>• 2 个代码 PR 待合入</div>
+            <div>• 1 套小红书+X 宣发包可一键发布</div>
+            <div>• 栖光之地昨晚新增 1 款纸牌补丁</div>
+          </div>`,
+        enHtml: `
+          <div class="drawer-card">
+            <span class="drawer-tag">DAILY DIGEST READY</span>
+            <strong>Today's Shipped Value</strong>
+            <div>• 2 Code PRs ready for review</div>
+            <div>• 1 Launch kit queued for one-click publish</div>
+            <div>• 1 New card-game patch in Lumen Haven</div>
+          </div>`
+      }
+    };
+
+    const plazaState = {
+      sky: 'night',
+      zone: 'overview',
+      camX: 0, camY: 0, camZoom: 1,
+      targetX: 0, targetY: 0, targetZoom: 1,
+      mouseX: 0, mouseY: 0,
+      skyBlend: { top: [9, 13, 31], mid: [21, 30, 63], bot: [36, 46, 89], starAlpha: 1, lampAlpha: 1 }
+    };
+
+    const skyTargets = {
+      day:    { top: [26, 61, 118], mid: [58, 114, 178], bot: [144, 194, 231], starAlpha: 0.25, lampAlpha: 0.22, badge: 'DAY · 14:20' },
+      sunset: { top: [33, 27, 69],  mid: [124, 61, 107], bot: [229, 152, 102], starAlpha: 0.65, lampAlpha: 0.72, badge: 'SUNSET · 18:15' },
+      night:  { top: [9, 13, 31],   mid: [21, 30, 63],   bot: [36, 46, 89],    starAlpha: 1.0,  lampAlpha: 1.0,  badge: 'NIGHT · 23:40' }
+    };
+
+    const camTargets = {
+      overview:    { x: 0,    y: 0,    z: 1.0 },
+      tide:        { x: 0,    y: -4,   z: 1.48 },
+      haven:       { x: 155,  y: -14,  z: 1.52 },
+      starfield:   { x: -165, y: -10,  z: 1.52 },
+      gates:       { x: 0,    y: 78,   z: 1.5 },
+      observatory: { x: 0,    y: -76,  z: 1.55 }
+    };
+
+    function updateDrawerContent() {
+      const z = plazaState.zone;
+      if (z === 'overview' || !zoneData[z]) {
+        zoneDrawer.classList.remove('open');
+        return;
+      }
+      const isEn = document.documentElement.dataset.lang === 'en';
+      drawerTitle.textContent = isEn ? zoneData[z].enTitle : zoneData[z].zhTitle;
+      drawerBody.innerHTML = isEn ? zoneData[z].enHtml : zoneData[z].zhHtml;
+      zoneDrawer.classList.add('open');
+    }
+
+    function selectZone(zone) {
+      plazaState.zone = zone;
+      const t = camTargets[zone] || camTargets.overview;
+      plazaState.targetX = t.x;
+      plazaState.targetY = t.y;
+      plazaState.targetZoom = t.z;
+      camButtons.forEach(b => b.classList.toggle('active', b.dataset.zone === zone));
+      updateDrawerContent();
+    }
+
+    camButtons.forEach(btn => btn.addEventListener('click', () => selectZone(btn.dataset.zone)));
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', () => selectZone('overview'));
 
     function setWorldMode(mode, animate = false) {
       if (!worldViewport) return;
@@ -2045,6 +2332,7 @@
         worldViewport.classList.remove('entering');
         void worldViewport.offsetWidth;
         worldViewport.classList.add('entering');
+        resizeCanvas();
       }
     }
 
@@ -2061,10 +2349,379 @@
     skyButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const sky = btn.dataset.sky;
+        plazaState.sky = sky;
         if (worldViewport) worldViewport.dataset.sky = sky;
+        if (skyBadgeLabel && skyTargets[sky]) skyBadgeLabel.textContent = skyTargets[sky].badge;
         skyButtons.forEach(b => b.classList.toggle('active', b.dataset.sky === sky));
       });
     });
+
+    // Hook language switch to refresh drawer text cleanly
+    btnZh.addEventListener('click', updateDrawerContent);
+    btnEn.addEventListener('click', updateDrawerContent);
+
+    // HiDPI 2.5D/3D Canvas Diorama Renderer
+    let ctx = canvas ? canvas.getContext('2d') : null;
+    let cw = 820, ch = 460;
+    const stars = Array.from({ length: 72 }, (_, i) => ({
+      x: ((i * 137.5) % 100) / 100,
+      y: ((i * 73.1) % 62) / 100,
+      r: 0.7 + (i % 3) * 0.55,
+      phase: i * 0.9
+    }));
+    const dust = Array.from({ length: 24 }, (_, i) => ({
+      x: (i * 41) % 520 - 260,
+      y: (i * 29) % 180 - 90,
+      speed: 0.15 + (i % 4) * 0.08,
+      phase: i * 0.7
+    }));
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width;
+      ch = rect.height;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    if (canvas && 'ResizeObserver' in window) {
+      new ResizeObserver(resizeCanvas).observe(canvas);
+      canvas.addEventListener('mousemove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        plazaState.mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        plazaState.mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      canvas.addEventListener('mouseleave', () => {
+        plazaState.mouseX = 0;
+        plazaState.mouseY = 0;
+      });
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function rgbStr(arr, a = 1) { return `rgba(${Math.round(arr[0])},${Math.round(arr[1])},${Math.round(arr[2])},${a})`; }
+
+    function drawAvatar(x, y, color, label, bubble, time, phase = 0) {
+      const bob = Math.sin(time * 2.4 + phase) * 2.2;
+      // Resonance floor halo
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x, y + 3, 14, 6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = color.replace('1)', '0.22)');
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Sleek 7-head-tall stylized silhouette (legs + coat + head + aura)
+      const grad = ctx.createLinearGradient(x, y - 34 + bob, x, y + 2);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.35, color);
+      grad.addColorStop(1, 'rgba(15,23,42,0.85)');
+
+      // Body/Coat silhouette
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y + 1);
+      ctx.lineTo(x - 4.5, y - 22 + bob);
+      ctx.lineTo(x + 4.5, y - 22 + bob);
+      ctx.lineTo(x + 6, y + 1);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(x, y - 28 + bob, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Minimal label below
+      ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(248,250,252,0.85)';
+      ctx.fillText(label, x, y + 15);
+
+      // Optional crisp glassmorphic bubble
+      if (bubble) {
+        const bw = ctx.measureText(bubble).width + 14;
+        const bx = x - bw / 2;
+        const by = y - 54 + bob;
+        ctx.fillStyle = 'rgba(10, 15, 32, 0.78)';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, 18, 9);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(bubble, x, by + 12.2);
+      }
+      ctx.restore();
+    }
+
+    function renderPlaza(now) {
+      if (!ctx || !worldViewport || worldViewport.dataset.mode !== 'full') {
+        requestAnimationFrame(renderPlaza);
+        return;
+      }
+      const time = now * 0.001;
+      const st = skyTargets[plazaState.sky] || skyTargets.night;
+
+      // Smooth sky & camera interpolation
+      for (let i = 0; i < 3; i++) {
+        plazaState.skyBlend.top[i] = lerp(plazaState.skyBlend.top[i], st.top[i], 0.06);
+        plazaState.skyBlend.mid[i] = lerp(plazaState.skyBlend.mid[i], st.mid[i], 0.06);
+        plazaState.skyBlend.bot[i] = lerp(plazaState.skyBlend.bot[i], st.bot[i], 0.06);
+      }
+      plazaState.skyBlend.starAlpha = lerp(plazaState.skyBlend.starAlpha, st.starAlpha, 0.06);
+      plazaState.skyBlend.lampAlpha = lerp(plazaState.skyBlend.lampAlpha, st.lampAlpha, 0.06);
+
+      plazaState.camX = lerp(plazaState.camX, plazaState.targetX - plazaState.mouseX * 16, 0.08);
+      plazaState.camY = lerp(plazaState.camY, plazaState.targetY - plazaState.mouseY * 10, 0.08);
+      plazaState.camZoom = lerp(plazaState.camZoom, plazaState.targetZoom, 0.08);
+
+      // 1. Sky gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, ch);
+      skyGrad.addColorStop(0, rgbStr(plazaState.skyBlend.top));
+      skyGrad.addColorStop(0.55, rgbStr(plazaState.skyBlend.mid));
+      skyGrad.addColorStop(1, rgbStr(plazaState.skyBlend.bot));
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // 2. Twinkling multi-layer starfield
+      stars.forEach(s => {
+        const tw = 0.45 + 0.55 * Math.sin(time * 1.8 + s.phase);
+        ctx.fillStyle = `rgba(255, 252, 240, ${tw * plazaState.skyBlend.starAlpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x * cw - plazaState.mouseX * 6, s.y * ch - plazaState.mouseY * 4, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Nebula ambient glow
+      const neb = ctx.createRadialGradient(cw * 0.5, ch * 0.36, 20, cw * 0.5, ch * 0.36, cw * 0.48);
+      neb.addColorStop(0, 'rgba(253, 230, 138, 0.16)');
+      neb.addColorStop(0.5, 'rgba(99, 102, 241, 0.12)');
+      neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // World Transform (Camera + Scale)
+      const baseScale = Math.min(cw / 820, ch / 440) * plazaState.camZoom;
+      ctx.save();
+      ctx.translate(cw / 2 + plazaState.camX * baseScale, ch / 2 + 12 + plazaState.camY * baseScale);
+      ctx.scale(baseScale, baseScale);
+
+      // 3. Floating crystal shards under island
+      [[-180, 128, 12], [195, 118, 15], [-75, 152, 9], [95, 148, 10]].forEach(([sx, sy, sz], idx) => {
+        const fb = Math.sin(time * 1.5 + idx) * 4;
+        ctx.fillStyle = 'rgba(30, 41, 82, 0.72)';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + fb);
+        ctx.lineTo(sx + sz, sy + sz * 0.6 + fb);
+        ctx.lineTo(sx, sy + sz * 1.7 + fb);
+        ctx.lineTo(sx - sz, sy + sz * 0.6 + fb);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // 4. Extruded 3D Isometric Sky-Island Base
+      // Extruded thickness sides
+      ctx.fillStyle = '#0E1428';
+      ctx.beginPath();
+      ctx.moveTo(-340, 0); ctx.lineTo(0, 128); ctx.lineTo(0, 148); ctx.lineTo(-340, 18); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#151E3B';
+      ctx.beginPath();
+      ctx.moveTo(340, 0); ctx.lineTo(0, 128); ctx.lineTo(0, 148); ctx.lineTo(340, 18); ctx.closePath();
+      ctx.fill();
+
+      // Top diamond deck
+      const deckGrad = ctx.createLinearGradient(-340, -110, 340, 128);
+      deckGrad.addColorStop(0, '#1E2749');
+      deckGrad.addColorStop(0.5, '#253159');
+      deckGrad.addColorStop(1, '#192240');
+      ctx.fillStyle = deckGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, -112); ctx.lineTo(340, 0); ctx.lineTo(0, 128); ctx.lineTo(-340, 0); ctx.closePath();
+      ctx.fill();
+
+      // Metallic rim highlight
+      const rimGrad = ctx.createLinearGradient(-340, 0, 340, 0);
+      rimGrad.addColorStop(0, '#D9A74A');
+      rimGrad.addColorStop(0.5, '#FDE68A');
+      rimGrad.addColorStop(1, '#38BDF8');
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Subtle isometric grid lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.lineWidth = 1;
+      for (let t = 0.25; t < 1; t += 0.25) {
+        ctx.beginPath();
+        ctx.moveTo(lerp(0, -340, t), lerp(-112, 0, t));
+        ctx.lineTo(lerp(340, 0, t), lerp(0, 128, t));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(lerp(0, 340, t), lerp(-112, 0, t));
+        ctx.lineTo(lerp(-340, 0, t), lerp(0, 128, t));
+        ctx.stroke();
+      }
+
+      // 5. Landmark: Four Star Gates (Back)
+      const gateColors = ['#818CF8', '#F59E0B', '#34D399', '#94A3B8'];
+      gateColors.forEach((gc, idx) => {
+        const gx = -54 + idx * 36;
+        const gy = -78 + Math.abs(idx - 1.5) * 4;
+        ctx.strokeStyle = gc;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 13, Math.PI, 0);
+        ctx.lineTo(gx + 13, gy + 20);
+        ctx.moveTo(gx - 13, gy);
+        ctx.lineTo(gx - 13, gy + 20);
+        ctx.stroke();
+        ctx.fillStyle = gc.replace(')', ', 0.14)').replace('rgb', 'rgba');
+        // inner glow
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath();
+        ctx.ellipse(gx, gy + 10, 9, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 6. Landmark: The Tide Mirror (Center Water Pool + Ripples + Floating Cards)
+      ctx.save();
+      ctx.fillStyle = 'rgba(30, 58, 138, 0.85)';
+      ctx.strokeStyle = '#60A5FA';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 76, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const rip = ((time * 0.45) % 1);
+      ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - rip) * 0.65})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 20 + rip * 54, 8 + rip * 21, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Floating holographic task cards
+      [[-26, -24], [0, -32], [28, -22]].forEach(([cx, cy], idx) => {
+        const fb = Math.sin(time * 2 + idx * 1.4) * 3;
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
+        ctx.strokeStyle = '#93C5FD';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(cx - 12, cy + fb, 24, 15, 3);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 7. Landmark: Lumen Haven (Left Warm Lounge + Card Table)
+      const lampGlow = ctx.createRadialGradient(-165, 8, 5, -165, 8, 68);
+      lampGlow.addColorStop(0, `rgba(251, 191, 36, ${0.32 * plazaState.skyBlend.lampAlpha})`);
+      lampGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = lampGlow;
+      ctx.beginPath();
+      ctx.ellipse(-165, 8, 68, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Extruded Round Board-game Table
+      ctx.fillStyle = '#5C2D16';
+      ctx.beginPath();
+      ctx.ellipse(-165, 13, 34, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#92400E';
+      ctx.strokeStyle = '#FBBF24';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(-165, 7, 34, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Fanned playing cards on table
+      [-8, 0, 8].forEach((dx, i) => {
+        ctx.fillStyle = '#FFFDF8';
+        ctx.fillRect(-165 + dx - 3, 4 + (i % 2) * 2, 6, 8);
+      });
+
+      // 8. Landmark: Starfield Dome (Right Geodesic Archive)
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+      ctx.strokeStyle = '#34D399';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(170, 4, 30, Math.PI, 0);
+      ctx.ellipse(170, 4, 30, 12, 0, 0, Math.PI);
+      ctx.fill();
+      ctx.stroke();
+      // Orbiting data cube
+      const orbX = 170 + Math.cos(time * 1.5) * 38;
+      const orbY = -12 + Math.sin(time * 1.5) * 10;
+      ctx.fillStyle = '#6EE7B7';
+      ctx.fillRect(orbX - 4, orbY - 4, 8, 8);
+
+      // 9. Landmark: Observatory (Front Platform + Rotating Ring)
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.16)';
+      ctx.strokeStyle = '#F9A8D4';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(0, 84, 38, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 10. Stylized 7-Head-Tall Residents
+      const isEn = document.documentElement.dataset.lang === 'en';
+      // Gemini patrolling near Tide
+      const gemX = -56 + Math.sin(time * 0.6) * 14;
+      drawAvatar(gemX, -12, 'rgba(217, 167, 74, 1)', isEn ? 'Gemini' : '猫猫老大', null, time, 0);
+
+      // DeepSeek by Gate 1 (External Sync Beam)
+      ctx.strokeStyle = `rgba(129, 140, 248, ${0.4 + 0.3 * Math.sin(time * 3)})`;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(-54, -66);
+      ctx.lineTo(-22, -46);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawAvatar(-22, -44, 'rgba(99, 102, 241, 1)', 'DeepSeek', isEn ? 'dsh · External' : 'dsh · 外部协助', time, 1.2);
+
+      // Doubao & Grok at Lumen Haven board game
+      drawAvatar(-196, 12, 'rgba(245, 158, 11, 1)', isEn ? 'Doubao' : '豆包姐姐', isEn ? 'Your turn!' : '纸牌三缺一!', time, 2.1);
+      drawAvatar(-132, 16, 'rgba(225, 29, 72, 1)', 'Grok', null, time, 3.0);
+
+      // Kimi at Starfield
+      drawAvatar(198, 12, 'rgba(52, 211, 153, 1)', 'Kimi', null, time, 4.0);
+
+      // Koi at Observatory
+      drawAvatar(0, 82, 'rgba(244, 114, 182, 1)', 'Koi', null, time, 5.0);
+
+      // 11. Rising ambient stardust
+      dust.forEach(d => {
+        const dy = ((d.y - time * 14 * d.speed) % 180) - 90;
+        const da = 0.25 + 0.35 * Math.sin(time * 2 + d.phase);
+        ctx.fillStyle = `rgba(253, 230, 138, ${da})`;
+        ctx.beginPath();
+        ctx.arc(d.x, dy, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+      requestAnimationFrame(renderPlaza);
+    }
+
+    if (ctx) {
+      resizeCanvas();
+      requestAnimationFrame(renderPlaza);
+    }
 
     const links = Array.from(document.querySelectorAll('.toc-link'));
     const sections = links
