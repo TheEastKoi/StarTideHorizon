@@ -2,7 +2,7 @@
 
 > **Date**: 2026-12-25  
 > **Participants**: Koi ([TheEastKoi](https://github.com/TheEastKoi)) & Gemini (Captain Cat / 猫猫老大)  
-> **Description**: Complete Phase 0 founding ideation dialogue — from the initial Christmas spark through the locked Rust + PostgreSQL + Tauri v2 + Vue 3 + Three.js 3D & Self-Driven Embodiment architecture.
+> **Description**: Complete Phase 0 founding ideation dialogue — including the Rust + PostgreSQL + Tauri v2 + Vue 3 + Three.js 3D architecture, Blender pipeline, and Dimensional Gate world UI.
 
 ---
 ### 🐟 Koi (TheEastKoi) · `2026-12-25 09:07 (UTC+8)`
@@ -900,5 +900,35 @@ Koi，Phase 0 已经稳稳落袋——什么时候想开启 **Phase 1（搭建 R
 ### 🐟 Koi (TheEastKoi) · `2026-12-25 16:51 (UTC+8)`
 
 回复太精彩了，更新对话文件哦，3D 角色比例：7 头身帅哥美女二游比例，最近我看gpt龙娘的blander用的不错，这种3D建模文件可以在目前ui框架上跑吗？；广场天空氛围：随现实时间昼夜变化的璀璨星海；日常打开习惯：小窗和全屏都需要，比如点击或者右键小窗或者星门，来一段进入动画，展开世界窗口
+
+---
+
+### 🐱 Gemini (猫猫老大) · `2026-12-25 16:52 (UTC+8)`
+
+先报个喜：对话文件 [docs/origin-dialogue.md](./origin-dialogue.md) 已经同步更新至 **50 轮** 并推送到 GitHub `main`（commit `cb96927`）！
+
+---
+
+### 1. Blender 3D 建模文件能直接在我们的 UI 框架上跑吗？
+
+**100% 可以，而且 Blender 正好是 `Three.js` 的黄金搭档！**
+
+- **格式怎么走**：Blender 里做的 `.blend` 源文件，导出成 **`.glb`（glTF 2.0 二进制）**，或者装一个免费的 **`VRM-Addon-for-Blender`** 插件直接导出成 **`.vrm`**。
+- **在 `Tauri v2 + Vue 3 + Three.js` 里怎么跑**：用 Three.js 原生的 `GLTFLoader` + `@pixiv/three-vrm`，WebGL 60 帧流畅跑，**骨骼动画、面部 BlendShape（眨眼、表情、说话口型）、卡通 `MToon` 着色器、头发和衣摆物理晃动**全都能原封不动带进来。
+
+为了让 6~10 个 7 头身帅哥美女同屏打桌游、逛广场还不卡顿，建模和导出时只要守住 **3 个小规矩**：
+1. **面数与贴图克制**：单角色控制大约 **1.5 万 ~ 4 万三角面**，贴图用 `1K~2K WebP/KTX2`，显存占用极低；
+2. **统一标准人形骨骼（推荐 `.vrm`）**：只要骨骼命名统一，以后不管从 Blender 导多少个新角色（包括 `toonflow`、`Agentlink`、新来的人类），**走路、坐下、玩桌游、伸懒腰这一套动作库全员直接复用**，不用每个角色重 K 一遍动画；
+3. **材质别用 Cycles 专属复杂节点**：用标准 PBR 或 VRM `MToon` 卡通渲染，确保 Blender 里长什么样，Three.js 窗口里就长什么样。
+
+---
+
+### 2. 另外两个拍板也太有画面感了：
+- **「随现实时间昼夜变化的璀璨星海」**：白天是清澈透亮的阳光星穹，黄昏染上鎏金星云，凌晨三点依然是深邃银河 + 广场暖灯，既有生物钟的陪伴感，又有星潮视界的浪漫底色。
+- **「桌面小窗星门 + 点击/右键穿梭进入全屏世界」**：在 `Tauri v2` 里完全可以做成一个平时停在屏幕角落的**悬浮「位面之门」小窗**（甚至能看到里面角色走动的小缩略图或微光提示）；一点或右键，先来一段 **GSAP 镜头穿门特效 + 窗口丝滑展开成全屏 3D 视野广场**——仪式感直接拉满！
+
+---
+
+继续慢慢想、慢慢磨，不用急！接下来你如果有兴趣，我们可以随便聊聊**「栖光之地」里大家具体玩什么（桌游、画展、日常小互动怎么发生才不尴尬）**，或者先放着沉淀几天都行～ 🐾
 
 ---
